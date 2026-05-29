@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guía de Redacción – Reporte Técnico TSU | UTM</title>
+  <style>
+    :root {
+      --verde: #2e7d32;
+      --verde-claro: #e8f5e9;
+      --azul: #1565c0;
+      --azul-claro: #e3f2fd;
+      --rojo: #c62828;
+      --rojo-claro: #ffebee;
+      --gris: #f5f5f5;
+      --texto: #212121;
+      --borde: #ddd;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: var(--texto);
+      background: #fafafa;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    header {
+      background: var(--verde);
+      color: white;
+      padding: 28px 40px;
+      border-bottom: 4px solid #1b5e20;
+    }
+    header h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 4px; }
+    header p { font-size: 0.95rem; opacity: 0.88; }
+    nav {
+      background: #1b5e20;
+      padding: 0 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    nav a {
+      color: #c8e6c9;
+      text-decoration: none;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      border-bottom: 3px solid transparent;
+      transition: all .2s;
+    }
+    nav a:hover { color: white; border-bottom-color: #a5d6a7; }
+    main { max-width: 900px; margin: 0 auto; padding: 36px 24px 60px; }
+
+    /* Sección */
+    .seccion {
+      background: white;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      margin-bottom: 32px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    }
+    .seccion-header {
+      background: var(--verde);
+      color: white;
+      padding: 14px 22px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    .seccion-header h2 { font-size: 1.05rem; font-weight: 600; }
+    .seccion-header .num {
+      background: rgba(255,255,255,.2);
+      border-radius: 50%;
+      width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 700; flex-shrink: 0; margin-right: 12px;
+    }
+    .seccion-header-left { display: flex; align-items: center; }
+    .toggle { font-size: 1.2rem; transition: transform .3s; }
+    .seccion-body { padding: 22px; display: block; }
+    .seccion.collapsed .seccion-body { display: none; }
+    .seccion.collapsed .toggle { transform: rotate(-90deg); }
+
+    /* Bloques internos */
+    .bloque { margin-bottom: 20px; }
+    .bloque h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--verde);
+      margin-bottom: 8px;
+      border-bottom: 1px solid #e0e0e0;
+      padding-bottom: 4px;
+    }
+    p { margin-bottom: 10px; }
+
+    /* Ejemplos */
+    .ejemplo {
+      background: var(--verde-claro);
+      border-left: 4px solid var(--verde);
+      border-radius: 0 6px 6px 0;
+      padding: 12px 16px;
+      margin: 10px 0;
+      font-size: 0.93rem;
+    }
+    .ejemplo strong { display: block; margin-bottom: 4px; color: var(--verde); font-size: 0.8rem; text-transform: uppercase; letter-spacing: .05em; }
+    .mal {
+      background: var(--rojo-claro);
+      border-left: 4px solid var(--rojo);
+      border-radius: 0 6px 6px 0;
+      padding: 12px 16px;
+      margin: 10px 0;
+      font-size: 0.93rem;
+    }
+    .mal strong { display: block; margin-bottom: 4px; color: var(--rojo); font-size: 0.8rem; text-transform: uppercase; letter-spacing: .05em; }
+
+    /* APA */
+    .apa-card {
+      background: var(--azul-claro);
+      border: 1px solid #90caf9;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
+    .apa-card .apa-tipo {
+      font-weight: 700;
+      color: var(--azul);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-bottom: 6px;
+    }
+    .apa-card .apa-formula {
+      background: white;
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-family: monospace;
+      font-size: 0.88rem;
+      margin: 6px 0;
+      border: 1px solid #bbdefb;
+    }
+    .apa-card .apa-ejemplo {
+      font-style: italic;
+      color: #333;
+    }
+
+    /* Tips */
+    .tip {
+      background: #fff8e1;
+      border-left: 4px solid #f9a825;
+      border-radius: 0 6px 6px 0;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+    }
+    .tip::before { content: "💡 "; }
+
+    /* Verbos */
+    .verbos {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0;
+    }
+    .verbo {
+      background: var(--verde);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    /* Tabla formato */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin: 12px 0;
+    }
+    th {
+      background: var(--verde);
+      color: white;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    td { padding: 7px 12px; border-bottom: 1px solid #e0e0e0; }
+    tr:nth-child(even) td { background: #f9f9f9; }
+
+    /* Índice flotante (solo desktop) */
+    @media(min-width: 1100px) {
+      body { display: grid; grid-template-columns: 1fr 220px; grid-template-rows: auto auto 1fr; }
+      header { grid-column: 1 / -1; }
+      nav { grid-column: 1 / -1; }
+      main { grid-column: 1; }
+      aside {
+        grid-column: 2;
+        padding: 24px 16px;
+        font-size: 0.82rem;
+        position: sticky;
+        top: 0;
+        align-self: start;
+        height: 100vh;
+        overflow-y: auto;
+      }
+    }
+    aside { display: none; }
+    @media(min-width: 1100px) { aside { display: block; } }
+    aside h4 { color: var(--verde); font-size: 0.8rem; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 10px; }
+    aside a { display: block; color: #444; text-decoration: none; padding: 4px 0; border-left: 2px solid #ddd; padding-left: 8px; margin-bottom: 2px; }
+    aside a:hover { color: var(--verde); border-left-color: var(--verde); }
+
+    /* intro */
+    .intro {
+      background: white;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      padding: 22px;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    }
+    .intro h2 { color: var(--verde); margin-bottom: 10px; font-size: 1.1rem; }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.8rem;
+      color: #888;
+      border-top: 1px solid #ddd;
+      margin-top: 20px;
+    }
+    code { background: #f0f0f0; padding: 1px 5px; border-radius: 3px; font-size: 0.88em; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Guía de Redacción Académica — Reporte Técnico de Estadía</h1>
+  <p>Universidad Tecnológica de Morelia &nbsp;·&nbsp; TSU en Tecnologías de la Información — Desarrollo de Software Multiplataforma &nbsp;·&nbsp; 2025</p>
+</header>
+
+<nav>
+  <a href="#intro">Inicio</a>
+  <a href="#escritura">Redacción en 3.ª persona</a>
+  <a href="#formato">Formato</a>
+  <a href="#cap1">Cap. I – Introducción</a>
+  <a href="#cap2">Cap. II – Descripción</a>
+  <a href="#cap3">Cap. III – Resultados</a>
+  <a href="#conclusiones">Conclusiones</a>
+  <a href="#apa">Citas APA 7</a>
+  <a href="#word">Word: tips</a>
+</nav>
+
+<aside>
+  <h4>Contenido</h4>
+  <a href="#intro">¿Para qué sirve esta guía?</a>
+  <a href="#escritura">Redacción académica</a>
+  <a href="#formato">Formato del documento</a>
+  <a href="#cap1">Cap. I – Introducción</a>
+  <a href="#cap2">Cap. II – Descripción</a>
+  <a href="#cap3">Cap. III – Resultados</a>
+  <a href="#conclusiones">Conclusiones</a>
+  <a href="#apa">Citas y referencias APA 7</a>
+  <a href="#word">Configuración en Word</a>
+</aside>
+
+<main>
+
+  <!-- INTRO -->
+  <div class="intro" id="intro">
+    <h2>¿Para qué sirve esta guía?</h2>
+    <p>El reporte técnico de estadía es el documento con el que obtendrás tu título de TSU. No es un diario personal ni un chat; es un texto académico-profesional que evidencia las competencias que desarrollaste durante tu estadía.</p>
+    <p>Esta guía te explica <strong>cómo redactar cada sección</strong>, con ejemplos de redacción correcta e incorrecta, y cómo citar fuentes con el formato <strong>APA 7.ª edición</strong> (el mismo que usa Microsoft Word de forma nativa).</p>
+    <div class="tip">El formato visual (márgenes, fuentes, paginación) ya está en el documento oficial de la UTM. Esta guía se enfoca en el <em>contenido y la redacción</em>.</div>
+  </div>
+
+  <!-- REDACCIÓN ACADÉMICA -->
+  <div class="seccion" id="escritura">
+    <div class="seccion-header" onclick="toggle(this)">
+      <div class="seccion-header-left">
+        <span class="num">A</span>
+        <h2>Redacción Académica en Tercera Persona</h2>
+      </div>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="seccion-body">
+
+      <div class="bloque">
+        <h3>¿Qué es la tercera persona y por qué se usa?</h3>
+        <p>En un reporte técnico, el protagonista es el <strong>proyecto y sus resultados</strong>, no el estudiante. La tercera persona elimina el "yo" y da objetividad y formalidad al texto.</p>
+        <div class="mal"><strong>❌ Incorrecto (primera persona)</strong>Yo desarrollé una aplicación web para gestionar inventarios y la presenté a mi jefe.</div>
+        <div class="ejemplo"><strong>✅ Correcto (tercera persona)</strong>Se desarrolló una aplicación web para la gestión de inventarios, misma que fue presentada al área de dirección de la empresa.</div>
+      </div>
+
+      <div class="bloque">
+        <h3>Fórmulas frecuentes en tercera persona</h3>
+        <table>
+          <tr><th>En lugar de…</th><th>Escribe…</th></tr>
+          <tr><td>Yo hice / Yo realicé</td><td>Se realizó / Se llevó a cabo</td></tr>
+          <tr><td>Nosotros desarrollamos</td><td>Se desarrolló / El equipo desarrolló</td></tr>
+          <tr><td>Mi objetivo fue</td><td>El objetivo del presente trabajo fue</td></tr>
+          <tr><td>En mi empresa</td><td>En la unidad productiva / En la empresa [Nombre]</td></tr>
+          <tr><td>Yo observé que</td><td>Se identificó que / Se observó que</td></tr>
+          <tr><td>Creo que los resultados</td><td>Los resultados obtenidos indican que</td></tr>
+        </table>
+      </div>
+
+      <div class="bloque">
+        <h3>Verbos útiles en voz pasiva refleja</h3>
+        <p>La construcción <strong>Se + verbo en tercera persona</strong> es la más usada en reportes técnicos:</p>
+        <div class="verbos">
+          <span class="verbo">se analizó</span><span class="verbo">se implementó</span><span class="verbo">se desarrolló</span>
+          <span class="verbo">se diseñó</span><span class="verbo">se identificó</span><span class="verbo">se evaluó</span>
+          <span class="verbo">se documentó</span><span class="verbo">se probó</span><span class="verbo">se integró</span>
+          <span class="verbo">se configuró</span><span class="verbo">se detectó</span><span class="verbo">se propuso</span>
+        </div>
+      </div>
+
+      <div class="bloque">
+        <h3>¿En qué tiempo verbal se escribe cada sección?</h3>
+        <p>El tiempo verbal cambia según si describes algo que ya ocurrió, algo que existe o algo que el lector encontrará en el documento.</p>
+        <table>
+          <tr><th>Sección</th><th>Tiempo verbal</th><th>Razón</th><th>Ejemplo</th></tr>
+          <tr><td><strong>Resumen / Abstract</strong></td><td>Pasado</td><td>Resume lo que ya se hizo y se obtuvo</td><td>"Se desarrolló un sistema web… Se logró reducir…"</td></tr>
+          <tr><td><strong>1.1 Contexto del trabajo</strong></td><td>Presente</td><td>La empresa existe y opera actualmente</td><td>"La empresa TechSoft se dedica a…"</td></tr>
+          <tr><td><strong>1.2 Situación actual</strong></td><td>Pasado o imperfecto</td><td>Describe el problema antes de la intervención</td><td>"Los registros se realizaban de forma manual…"</td></tr>
+          <tr><td><strong>1.3 Alternativas de solución</strong></td><td>Pasado</td><td>La evaluación de alternativas ya se hizo</td><td>"Se analizaron tres alternativas… Se optó por…"</td></tr>
+          <tr><td><strong>1.4 Objetivos</strong></td><td>Infinitivo</td><td>Expresan metas, no acciones pasadas</td><td>"Desarrollar… Implementar… Evaluar…"</td></tr>
+          <tr><td><strong>1.5 Justificación</strong></td><td>Presente / futuro</td><td>Argumenta por qué el proyecto es relevante</td><td>"El proyecto contribuye a… permitirá mejorar…"</td></tr>
+          <tr><td><strong>2.1 Bases teóricas</strong></td><td>Presente</td><td>El conocimiento científico se enuncia como verdad vigente</td><td>"React es una biblioteca… Scrum define…"</td></tr>
+          <tr><td><strong>2.2 Cronograma</strong></td><td>Pasado</td><td>Las actividades ya fueron planeadas y ejecutadas</td><td>"Se elaboró un cronograma que abarcó…"</td></tr>
+          <tr><td><strong>2.3 Desarrollo de actividades</strong></td><td>Pasado</td><td>Narra lo que se hizo durante la estadía</td><td>"Se implementó el módulo… Se configuró…"</td></tr>
+          <tr><td><strong>Cap. III – Resultados</strong></td><td>Pasado / presente descriptivo</td><td>Los resultados se obtuvieron; la descripción del producto es vigente</td><td>"Se obtuvo una interfaz… El sistema permite…"</td></tr>
+          <tr><td><strong>Conclusiones</strong></td><td>Pasado + presente</td><td>Los logros son pasados; las recomendaciones son vigentes</td><td>"Se cumplieron los objetivos… Se recomienda…"</td></tr>
+        </table>
+        <div class="tip">Regla rápida: si describes <em>lo que hiciste</em> → pasado. Si describes <em>lo que el sistema hace o la teoría establece</em> → presente. Los objetivos siempre en infinitivo.</div>
+      </div>
+
+      <div class="bloque">
+        <h3>Otros errores comunes</h3>
+        <div class="mal"><strong>❌ Lenguaje coloquial</strong>"La app quedó bien chida y los usuarios la usaron mucho."</div>
+        <div class="ejemplo"><strong>✅ Lenguaje técnico-formal</strong>"La aplicación presentó una interfaz intuitiva, lo que favoreció la adopción por parte de los usuarios finales."</div>
+
+        <div class="mal"><strong>❌ Oraciones demasiado largas o sin estructura</strong>"Se hizo la base de datos y también se hizo el módulo de login y luego se hizo el de reportes y todo quedó bien."</div>
+        <div class="ejemplo"><strong>✅ Oraciones claras y separadas</strong>"Se diseñó e implementó la base de datos relacional del sistema. Posteriormente, se desarrollaron los módulos de autenticación y generación de reportes, los cuales fueron integrados en una sola plataforma web."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMATO -->
+  <div class="seccion" id="formato">
+    <div class="seccion-header" onclick="toggle(this)">
+      <div class="seccion-header-left">
+        <span class="num">B</span>
+        <h2>Formato del Documento (Resumen)</h2>
+      </div>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="seccion-body">
+      <table>
+        <tr><th>Elemento</th><th>Especificación</th></tr>
+        <tr><td>Márgenes</td><td>2.54 cm en todos los lados</td></tr>
+        <tr><td>Interlineado</td><td>1.5 puntos en todo el texto (sencillo en tablas)</td></tr>
+        <tr><td>Alineación</td><td>Justificado</td></tr>
+        <tr><td>Títulos de capítulo</td><td>14 pts, MAYÚSCULAS, negrita, izquierda</td></tr>
+        <tr><td>Subtítulos nivel 2</td><td>12 pts, Mayúsculas y minúsculas, negrita, izquierda</td></tr>
+        <tr><td>Subtítulos nivel 3</td><td>12 pts, Mayúsculas y minúsculas, negrita, cursiva, izquierda</td></tr>
+        <tr><td>Paginación</td><td>Arábigos (1, 2, 3…), con la palabra "Página", inicia en el Resumen</td></tr>
+        <tr><td>Portada</td><td>No se numera (página 0)</td></tr>
+        <tr><td>Índices</td><td>No se numeran</td></tr>
+        <tr><td>Separación entre elementos</td><td>Un Enter entre cada título, subtítulo, párrafo, figura o tabla</td></tr>
+        <tr><td>Encabezado / Pie de página</td><td>Línea gráfica + nombre UTM, proyecto y/o estudiante</td></tr>
+      </table>
+      <div class="tip">Nombra tu archivo así: <code>Matricula_ApellidoPaterno_ApellidoMaterno_Nombre(s).pdf</code></div>
+    </div>
+  </div>
+
+  <!-- CAP I -->
+  <div class="seccion" id="cap1">
+    <div class="seccion-header" onclick="toggle(this)">
+      <div class="seccion-header-left">
+        <span class="num">I</span>
+        <h2>Capítulo I — Introducción</h2>
+      </div>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="seccion-body">
+
+      <p>La introducción presenta al lector el contexto de tu estadía y el problema que se atendió. <strong>No es un resumen del reporte</strong>; es la puerta de entrada al trabajo.</p>
+
+      <div class="bloque">
+        <h3>1.1 Contexto del Trabajo</h3>
+        <p>Describe la empresa/organización donde realizaste la estadía: nombre, giro, sector, servicios que ofrece, ubicación y el área o departamento donde colaboraste.</p>
+        <div class="mal"><strong>❌ Incorrecto</strong>"Estuve en una empresa de software donde hacen apps."</div>
+        <div class="ejemplo"><strong>✅ Correcto</strong>"La estadía se realizó en la empresa TechSoft Solutions S.A. de C.V., ubicada en la ciudad de Morelia, Michoacán. Dicha organización pertenece al sector privado y se dedica al desarrollo de soluciones de software a la medida para pequeñas y medianas empresas. Las actividades se llevaron a cabo en el área de Desarrollo de Software, bajo la supervisión del Ing. Carlos Mendoza, jefe del departamento."</div>
+      </div>
+
+      <div class="bloque">
+        <h3>1.2 Análisis de la Situación Actual</h3>
+        <p>Explica el problema o área de oportunidad que identificaste en la empresa. Menciona causas, síntomas y consecuencias. No incluyas la solución aquí.</p>
+        <div class="tip">Usa la pregunta: <em>"¿Qué problema existía antes de que yo llegara?"</em></div>
+        <div class="ejemplo"><strong>✅ Ejemplo</strong>"El área de almacén de la empresa carecía de un sistema digitalizado para el control de inventarios. Los registros se realizaban de manera manual en hojas de cálculo no estandarizadas, lo que generaba inconsistencias en los datos, pérdida de información y tiempos prolongados en la elaboración de reportes de existencias. Esta situación dificultaba la toma de decisiones oportuna por parte del área directiva."</div>
+      </div>
+
+      <div class="bloque">
+        <h3>1.3 Alternativas de Solución</h3>
+        <p>Presenta al menos dos o tres posibles soluciones al problema, comparándolas brevemente. Después indica cuál se seleccionó y por qué.</p>
+        <div class="ejemplo"><strong>✅ Ejemplo</strong>"Para atender la problemática detectada, se analizaron tres alternativas: (a) la adquisición de un software comercial de gestión de inventarios, (b) la migración de los registros a una plataforma en línea como Google Sheets con automatizaciones, y (c) el desarrollo de un sistema web personalizado. Se optó por la tercera alternativa, dado que permitía adaptar las funcionalidades a los procesos específicos de la empresa sin incurrir en costos de licenciamiento recurrentes."</div>
+      </div>
+
+      <div class="bloque">
+        <h3>1.4 Objetivos</h3>
+        <p>Los objetivos se redactan con <strong>verbo en infinitivo</strong>. Deben ser alcanzables, medibles y concretos.</p>
+        <div class="verbos">
+          <span class="verbo">Desarrollar</span><span class="verbo">Implementar</span><span class="verbo">Diseñar</span>
+          <span class="verbo">Analizar</span><span class="verbo">Evaluar</span><span class="verbo">Documentar</span>
+          <span class="verbo">Integrar</span><span class="verbo">Automatizar</span><span class="verbo">Optimizar</span>
+        </div>
+        <div class="ejemplo"><strong>✅ Objetivo general (ejemplo)</strong>"Desarrollar un sistema web para la gestión y control de inventarios del área de almacén de TechSoft Solutions, que permita reducir los tiempos de registro y mejorar la exactitud de la información disponible para la toma de decisiones."</div>
+        <div class="ejemplo"><strong>✅ Objetivos específicos (ejemplos)</strong>
+          "1. Analizar los procesos actuales de control de inventarios para identificar los requerimientos funcionales del sistema.<br>
+           2. Diseñar la arquitectura de la base de datos relacional del sistema.<br>
+           3. Implementar los módulos de registro, consulta y generación de reportes de inventario.<br>
+           4. Realizar pruebas funcionales del sistema con el personal del área de almacén."</div>
+        <div class="mal"><strong>❌ Objetivo mal redactado</strong>"Hacer una aplicación que sirva para controlar el inventario y que esté lista a tiempo."
+          <br><br><em>¿Por qué está mal?</em> Tiene cuatro problemas:
+          <ul style="padding-left:20px; margin-top:6px;">
+            <li><strong>El verbo no está en infinitivo:</strong> "Hacer" es infinitivo, pero en redacción académica se prefieren verbos de acción técnica precisos: <em>Desarrollar, Implementar, Diseñar</em>.</li>
+            <li><strong>No es medible:</strong> "que sirva" no indica ningún criterio de éxito verificable. ¿Sirva para qué exactamente? ¿Cuántos módulos? ¿Para cuántos usuarios?</li>
+            <li><strong>No es específico:</strong> "controlar el inventario" es demasiado vago. Un objetivo bien redactado nombra el sistema, el área y la funcionalidad concreta.</li>
+            <li><strong>El tiempo no es un objetivo:</strong> "que esté lista a tiempo" describe una restricción del proyecto, no el propósito del mismo. Los plazos van en el cronograma, no en los objetivos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bloque">
+        <h3>1.5 Justificación</h3>
+        <p>Responde estas cuatro preguntas en tu redacción (no como lista, sino en prosa):</p>
+        <ul style="padding-left:20px; margin:8px 0;">
+          <li>¿Qué te llevó a seleccionar este proyecto?</li>
+          <li>¿En qué mejora la empresa?</li>
+          <li>¿Por qué es importante hacerlo?</li>
+          <li>¿Qué aporta a la empresa y a tu formación?</li>
+        </ul>
+        <div class="ejemplo"><strong>✅ Ejemplo</strong>"La automatización del control de inventarios resulta prioritaria para la empresa, ya que los errores de registro generaban pérdidas económicas estimadas en horas de trabajo no productivo por semana. El presente proyecto contribuye a la digitalización de los procesos operativos de la organización, alineándose con las tendencias actuales de transformación digital en el sector empresarial. Desde el ámbito académico, el proyecto permitió al estudiante aplicar los conocimientos adquiridos en las áreas de bases de datos, desarrollo web y análisis de sistemas, fortaleciendo las competencias profesionales del perfil de TSU en Desarrollo de Software Multiplataforma."</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CAP II -->
+  <div class="seccion" id="cap2">
+    <div class="seccion-header" onclick="toggle(this)">
+      <div class="seccion-header-left">
+        <span class="num">II</span>
+        <h2>Capítulo II — Descripción del Trabajo</h2>
+      </div>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="seccion-body">
+
+      <div class="bloque">
+        <h3>2.1 Bases Teóricas</h3>
+        <p>Explica los conceptos, metodologías y herramientas que usaste para resolver el problema. La extensión depende de la complejidad del proyecto; un reporte técnico completo suele tener entre <strong>45 y 55 páginas</strong> en total, por lo que las bases teóricas deben ser proporcionales al alcance del trabajo. Todas las definiciones y teorías deben tener su cita APA 7.</p>
+        <div class="tip">No copies y pegues definiciones de Wikipedia. Busca fuentes académicas: libros, artículos de revista, documentación oficial.</div>
+        <div class="ejemplo"><strong>✅ Cómo introducir una definición con cita</strong>"El desarrollo ágil de software se basa en la entrega incremental de valor al cliente mediante ciclos cortos de trabajo denominados sprints (Schwaber y Sutherland, 2020). Esta metodología fue adoptada en el presente proyecto dado que permitía adaptar los requerimientos de manera continua durante la estadía."</div>
+        <div class="ejemplo"><strong>✅ Cómo hablar de una tecnología con cita</strong>"React es una biblioteca de JavaScript de código abierto, mantenida por Meta, diseñada para construir interfaces de usuario basadas en componentes reutilizables (Meta Open Source, 2023). Su arquitectura basada en el Virtual DOM permite actualizaciones eficientes de la interfaz sin recargar la página completa."</div>
+      </div>
+
+      <div class="bloque">
+        <h3>2.2 Cronograma de Actividades</h3>
+        <p>Describe las fases y actividades del proyecto usando preferentemente un <strong>diagrama de Gantt</strong>. El cronograma debe mostrar fechas de inicio y fin, recursos y dependencias entre actividades.</p>
+        <div class="tip">Si insertas una imagen del Gantt, recuerda poner antes: <em>Figura 2.1 Cronograma de actividades del proyecto</em>, y debajo: <em>Elaboración propia</em>.</div>
+        <div class="ejemplo"><strong>✅ Texto introductorio al cronograma</strong>"Con el fin de organizar el desarrollo del proyecto, se elaboró un cronograma de actividades que abarca desde el análisis de requerimientos hasta las pruebas finales del sistema. En la Figura 2.1 se presenta el diagrama de Gantt correspondiente al período de estadía comprendido del [fecha inicio] al [fecha fin]."</div>
+      </div>
+
+      <div class="bloque">
+        <h3>2.3 Desarrollo de Tareas y Actividades</h3>
+        <p>Describe detalladamente <strong>cómo</strong> realizaste cada actividad del cronograma. Incluye herramientas, técnicas, decisiones tomadas y dificultades encontradas. <strong>No incluyas los resultados aquí</strong> — esos van en el Capítulo III.</p>
+        <div class="mal"><strong>❌ Incorrecto (mezcla proceso con resultado)</strong>"Se desarrolló el módulo de login y funcionó muy bien, los usuarios quedaron satisfechos."</div>
+        <div class="ejemplo"><strong>✅ Correcto (solo el proceso)</strong>"Para el desarrollo del módulo de autenticación, se implementó el patrón de diseño MVC utilizando el framework Laravel. Se diseñaron las rutas de acceso, los controladores de sesión y los formularios de validación de credenciales. Se aplicó encriptación de contraseñas mediante el algoritmo bcrypt, conforme a las recomendaciones de seguridad del framework (Laravel LLC, 2023). Durante esta fase, se presentó una incompatibilidad entre versiones de PHP que fue resuelta mediante la actualización del entorno de desarrollo."</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CAP III -->
+  <div class="seccion" id="cap3">
+    <div class="seccion-header" onclick="toggle(this)">
+      <div class="seccion-header-left">
+        <span class="num">III</span>
+        <h2>Capítulo III — Resultados</h2>
+      </div>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="seccion-body">
+
+      <p>Es la parte más importante del reporte. Aquí demuestras que cumpliste los objetivos. Describe el producto o servicio final con <strong>evidencia visual</strong> (capturas de pantalla, diagramas, fotos) y explica cómo cada resultado responde a los objetivos planteados en el Capítulo I.</p>
+
+      <div class="bloque">
+        <h3>¿Cómo estructurar los resultados?</h3>
+        <p>Organiza los resultados por <strong>módulo, fase o entregable</strong>. Para cada uno: describe qué es, muestra evidencia visual y explica cómo cumple el objetivo correspondiente.</p>
+        <div class="ejemplo"><strong>✅ Ejemplo de párrafo de resultados</strong>"Como resultado del desarrollo del módulo de registro de entradas y salidas de inventario, se obtuvo una interfaz web funcional que permite al personal del almacén registrar movimientos en tiempo real. En la Figura 3.1 se muestra la pantalla principal del módulo, donde se visualizan los campos de captura y el historial de transacciones recientes. Este módulo da cumplimiento al objetivo específico número 3, relativo a la implementación del módulo de registro de inventario."</div>
+      </div>
+
+      <div class="bloque">
+        <h3>Cómo insertar figuras correctamente</h3>
+        <p>Toda imagen, captura o diagrama se llama "Figura". Antes de la imagen va el título; debajo va la fuente.</p>
+        <div class="apa-card">
+          <div class="apa-tipo">Formato de figura</div>
+          <div class="apa-formula">Figura [N° capítulo].[N° consecutivo] [Descripción breve]</div>
+          <div class="apa-ejemplo">Ejemplo: <em>Figura 3.2 Módulo de generación de reportes de inventario</em><br>
+          Debajo de la imagen → <em>Fuente: Elaboración propia</em> (si la hiciste tú)<br>
+          o → <em>Fuente: [Apellido, año]</em> (si la tomaste de otro lado)</div>
+        </div>
+        <div class="tip">Las capturas de pantalla de tu propio sistema siempre llevan "Elaboración propia".</div>
+      </div>
+
+      <div class="bloque">
+        <h3>Pruebas y validación</h3>
+        <p>Si realizaste pruebas (unitarias, funcionales, con usuarios), inclúyelas aquí. Puedes usar una tabla de casos de prueba.</p>
+        <div class="ejemplo"><strong>✅ Ejemplo</strong>"Con el objetivo de verificar el correcto funcionamiento del sistema, se realizaron pruebas funcionales con cuatro usuarios del área de almacén durante tres días. En la Tabla 3.1 se presentan los casos de prueba ejecutados, los resultados esperados y los resultados obtenidos. El 95% de los casos de prueba arrojaron resultados satisfactorios; el 5% restante correspondió a errores menores de validación de formularios, los cuales fueron corregidos en la última iteración del desarrollo."</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CONCLUSIONES -->
+  <div class="seccion" id="conclusiones">
+    <div class="seccion-header" onclick="toggle(this)">
+      <div class="seccion-header-left">
+        <span class="num">C</span>
+        <h2>Conclusiones y Recomendaciones</h2>
+      </div>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="seccion-body">
+
+      <p>Extensión recomendada: <strong>1 a 2 cuartillas</strong>. No es un resumen del reporte; es la reflexión sobre lo que se logró, lo que se aprendió y lo que se recomienda.</p>
+
+      <div class="bloque">
+        <h3>¿Qué incluir?</h3>
+        <ul style="padding-left:20px; margin:8px 0;">
+          <li>Logros obtenidos vs. objetivos planteados</li>
+          <li>Impacto del proyecto en la empresa</li>
+          <li>Aprendizajes y competencias desarrolladas</li>
+          <li>Limitaciones o retos encontrados</li>
+          <li>Recomendaciones para futuros estudiantes o para la empresa</li>
+        </ul>
+      </div>
+
+      <div class="bloque">
+        <h3>Ejemplos</h3>
+        <div class="mal"><strong>❌ Incorrecto</strong>"En conclusión, el proyecto fue muy interesante y aprendí mucho. Me gustó trabajar en la empresa y espero que el sistema les sirva."</div>
+        <div class="ejemplo"><strong>✅ Correcto</strong>"El presente trabajo permitió desarrollar e implementar un sistema web funcional para la gestión de inventarios en TechSoft Solutions, dando cumplimiento a los cuatro objetivos específicos planteados al inicio de la estadía. El sistema redujo el tiempo de registro de movimientos en el almacén, lo que impactó favorablemente en la eficiencia operativa del área.<br><br>
+        Desde el ámbito formativo, la estadía fortaleció competencias en desarrollo web con el stack Laravel-React, diseño de bases de datos y trabajo en entornos profesionales reales. Se identificaron como áreas de mejora la incorporación de un módulo de alertas de stock mínimo y la integración con el sistema de facturación de la empresa, aspectos que se recomiendan atender en futuras intervenciones.<br><br>
+        Se sugiere a las generaciones posteriores documentar desde el primer día todas las decisiones de diseño, ya que esto facilita significativamente la redacción del reporte técnico."</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- APA -->
+  <div class="seccion" id="apa">
+    <div class="seccion-header" onclick="toggle(this)">
+      <div class="seccion-header-left">
+        <span class="num">APA</span>
+        <h2>Citas y Referencias — APA 7.ª Edición</h2>
+      </div>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="seccion-body">
+
+      <div class="bloque">
+        <h3>Cita dentro del texto (citación parentética)</h3>
+        <p>Cada vez que uses una idea, definición o dato de otra fuente, debes citarla dentro del párrafo. El formato es: <strong>(Apellido, año)</strong> o <strong>(Apellido, año, p. #)</strong> para citas textuales.</p>
+        <div class="apa-card">
+          <div class="apa-tipo">Paráfrasis (idea con tus palabras)</div>
+          <div class="apa-formula">(Apellido, año)</div>
+          <div class="apa-ejemplo">"El desarrollo ágil permite adaptarse a cambios de requerimientos durante el proyecto (Schwaber y Sutherland, 2020)."</div>
+        </div>
+        <div class="apa-card">
+          <div class="apa-tipo">Cita textual corta (menos de 40 palabras)</div>
+          <div class="apa-formula">"Texto copiado exacto" (Apellido, año, p. #)</div>
+          <div class="apa-ejemplo">"Scrum es un marco de trabajo ligero que ayuda a las personas, equipos y organizaciones a generar valor" (Schwaber y Sutherland, 2020, p. 3).</div>
+        </div>
+        <div class="apa-card">
+          <div class="apa-tipo">Cita textual larga (40 palabras o más)</div>
+          <div class="apa-formula">Párrafo aparte, sangría de 1.27 cm, sin comillas. Al final: (Apellido, año, p. #)</div>
+        </div>
+      </div>
+
+      <div class="bloque">
+        <h3>Lista de Referencias (al final del reporte)</h3>
+        <p>Todas las fuentes citadas en el texto deben aparecer en la sección de Referencias, ordenadas <strong>alfabéticamente por apellido</strong>, con sangría francesa.</p>
+
+        <div class="apa-card">
+          <div class="apa-tipo">Libro</div>
+          <div class="apa-formula">Apellido, N. (Año). <em>Título del libro</em>. Editorial.</div>
+          <div class="apa-ejemplo">Pressman, R. S. (2021). <em>Ingeniería del software: un enfoque práctico</em> (9.ª ed.). McGraw-Hill.</div>
+        </div>
+
+        <div class="apa-card">
+          <div class="apa-tipo">Sitio web / documentación oficial</div>
+          <div class="apa-formula">Organización. (Año). <em>Título de la página</em>. URL</div>
+          <div class="apa-ejemplo">Meta Open Source. (2023). <em>React – A JavaScript library for building user interfaces</em>. https://react.dev</div>
+        </div>
+
+        <div class="apa-card">
+          <div class="apa-tipo">Artículo de revista académica</div>
+          <div class="apa-formula">Apellido, N. (Año). Título del artículo. <em>Nombre de la Revista</em>, <em>volumen</em>(número), páginas. https://doi.org/xxxxx</div>
+          <div class="apa-ejemplo">García, M., y López, R. (2022). Metodologías ágiles en el desarrollo de software empresarial. <em>Revista Iberoamericana de Tecnología</em>, <em>15</em>(2), 45–58. https://doi.org/10.xxxx</div>
+        </div>
+
+        <div class="apa-card">
+          <div class="apa-tipo">Dos autores</div>
+          <div class="apa-formula">En el texto: (Apellido1 y Apellido2, año)</div>
+          <div class="apa-ejemplo">(Schwaber y Sutherland, 2020)</div>
+        </div>
+
+        <div class="apa-card">
+          <div class="apa-tipo">Tres o más autores</div>
+          <div class="apa-formula">En el texto: (Primer apellido et al., año)</div>
+          <div class="apa-ejemplo">(Hernández et al., 2021)</div>
+        </div>
+      </div>
+
+      <div class="bloque">
+        <h3>Lo que NO debes citar así</h3>
+        <div class="mal"><strong>❌ Wikipedia como fuente directa</strong>Wikipedia es una fuente terciaria y no es aceptable en reportes académicos. Úsala solo para orientarte y busca la fuente original que Wikipedia cita.</div>
+        <div class="mal"><strong>❌ URL sin autor ni fecha</strong>"www.programacion.com" — sin autor, sin año, sin título, no es una referencia válida.</div>
+        <div class="tip">Usa <strong>Google Scholar</strong> (scholar.google.com) o la biblioteca digital UTM para encontrar fuentes académicas confiables.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WORD TIPS -->
+  <div class="seccion" id="word">
+    <div class="seccion-header" onclick="toggle(this)">
+      <div class="seccion-header-left">
+        <span class="num">W</span>
+        <h2>Configurar Microsoft Word para tu Reporte</h2>
+      </div>
+      <span class="toggle">▾</span>
+    </div>
+    <div class="seccion-body">
+
+      <div class="bloque">
+        <h3>Insertar citas APA automáticamente en Word</h3>
+        <ol style="padding-left:20px; margin:8px 0;">
+          <li>Ve a la pestaña <strong>Referencias</strong></li>
+          <li>En "Estilo", selecciona <strong>APA</strong></li>
+          <li>Haz clic en <strong>Insertar cita → Agregar nueva fuente</strong></li>
+          <li>Llena los datos (tipo de fuente, autores, año, título, etc.)</li>
+          <li>Word insertará la cita en el texto automáticamente</li>
+          <li>Al terminar, haz clic en <strong>Bibliografía → Insertar bibliografía</strong> para generar la lista de Referencias</li>
+        </ol>
+        <div class="tip">Word usa APA 7 a partir de Microsoft 365 / Office 2021. Si tienes una versión anterior, verifica que el estilo disponible sea la 7.ª edición.</div>
+      </div>
+
+      <div class="bloque">
+        <h3>Índice automático</h3>
+        <ol style="padding-left:20px; margin:8px 0;">
+          <li>Aplica los estilos <strong>Título 1, Título 2, Título 3</strong> a cada encabezado de tu documento (modifícalos para que coincidan con el formato UTM)</li>
+          <li>Ve a <strong>Referencias → Tabla de contenido → Tabla de contenido automática</strong></li>
+          <li>Para actualizarla, haz clic derecho sobre ella → <strong>Actualizar campo</strong></li>
+        </ol>
+      </div>
+
+      <div class="bloque">
+        <h3>Interlineado 1.5 en todo el documento</h3>
+        <ol style="padding-left:20px; margin:8px 0;">
+          <li>Selecciona todo el texto (<strong>Ctrl + A</strong>)</li>
+          <li>Ve a <strong>Inicio → Espaciado entre líneas → 1.5</strong></li>
+          <li>O ve a <strong>Diseño de párrafo → Interlineado: 1.5 líneas</strong></li>
+        </ol>
+      </div>
+
+      <div class="bloque">
+        <h3>Guardar como PDF para entrega</h3>
+        <ol style="padding-left:20px; margin:8px 0;">
+          <li><strong>Archivo → Guardar como → PDF</strong></li>
+          <li>Nombra el archivo: <code>Matricula_ApellidoPaterno_ApellidoMaterno_Nombre(s).pdf</code></li>
+        </ol>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Universidad Tecnológica de Morelia &nbsp;·&nbsp; Subdirección de Tecnologías de Información y Comunicación &nbsp;·&nbsp; Guía de Redacción 2025
+</footer>
+
+<script>
+  function toggle(header) {
+    const seccion = header.closest('.seccion');
+    seccion.classList.toggle('collapsed');
+  }
+</script>
+
+</body>
+</html>
